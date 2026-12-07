@@ -45,10 +45,11 @@ you were told to use a different one.
   `pixlstash.image_plugins.base`. Everything else in `pixlstash` is GPL-3.0 and
   puts the plugin under the GPL. Underscore-prefixed helpers on the base
   classes are not API and are missing from some versions.
-- **A failure costs one item, never the batch.** Captioning plugins map that
-  path to `None`; image plugins call `report_error` and append the untouched
-  original. Catch `Exception` around inference, since model code raises
-  anything.
+- **A failure costs one item, never the batch.** Description plugins map that
+  path to `None`; taggers leave it out of the result, since PixlStash reads
+  every tag value as a list and a `None` fails the batch; image plugins call
+  `report_error` and append the untouched original. Catch `Exception` around
+  inference, since model code raises anything.
 - **Parameters are not type-checked.** Read them with
   `parameters.get(key, default)` inside a `try`, never
   `parameters.get(key) or default`, which turns a deliberate `0` into the
