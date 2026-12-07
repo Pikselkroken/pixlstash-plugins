@@ -220,10 +220,17 @@ def tag_images(self, image_paths, parameters, preloaded=None, stop_event=None):
 - `image_paths` are absolute, and may include video files, so check the
   extension if you cannot handle them.
 - `parameters` arrives already merged over your `default_params()`.
-- **Map a path to `None` to report a per-image failure.** The rest of the batch
-  is still stored; raising loses all of it. Catch broadly around your inference
+- **Report a per-image failure without raising.** The rest of the batch is
+  still stored; raising loses all of it. Catch broadly around your inference
   call, since third-party model code raises whatever it likes and a template or
-  a tokenizer can fail in ways `except ValueError` will not see.
+  a tokenizer can fail in ways `except ValueError` will not see. How depends
+  on the path:
+  - `generate_descriptions`: map the path to `None`.
+  - `tag_images`: **leave the path out** of the result. PixlStash reads every
+    tag value as a list, so a `None` there fails the whole batch. An empty
+    list is not a failure either: it stores the picture as tagged with
+    nothing, and it is never tried again. A path left out keeps waiting for
+    tags and is retried on a later pass.
 - `TagResult.confidence` may be `None` for models without probabilities.
 
 ### `model_version()`, the staleness key
