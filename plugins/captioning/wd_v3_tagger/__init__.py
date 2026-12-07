@@ -284,8 +284,10 @@ class WdV3Tagger(TaggerPlugin):
     ) -> dict[str, list[TagResult]]:
         """Tag each picture, one at a time, with the loaded model.
 
-        A picture that cannot be read or tagged gets an empty list, so the
-        rest of the batch is still stored.
+        A picture that cannot be read or tagged is left out of the result.
+        PixlStash then keeps it pending rather than storing it as tagged with
+        nothing, and the rest of the batch is still stored. ``None`` is not
+        used for it: PixlStash's tag path reads every value as a list.
         """
         try:
             threshold = float(parameters.get("threshold", DEFAULT_THRESHOLD))
@@ -316,7 +318,6 @@ class WdV3Tagger(TaggerPlugin):
                 results[path] = [TagResult(tag=tag, confidence=p) for tag, p in tags]
             except Exception:
                 logger.warning("WD v3 tagger could not tag %s", path, exc_info=True)
-                results[path] = []
         return results
 
 

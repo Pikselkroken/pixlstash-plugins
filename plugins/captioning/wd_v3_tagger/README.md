@@ -78,8 +78,10 @@ each with a delete button.
 - Pictures are tagged one at a time.
 - PixlStash never unloads a third-party plugin, so a model stays in memory
   until the server restarts. Deleting it from the settings screen frees it.
-- A picture that cannot be read or tagged gets no tags and is not retried. The
-  rest of the batch is still stored, and the failure is logged as a warning.
+- A picture that cannot be read or tagged is logged as a warning and left
+  out of the result, so it stays waiting for tags. The rest of the batch is
+  still stored. PixlStash holds back a file it cannot decode itself, and
+  tries the others again on a later pass.
 
 ## Tested against
 
@@ -106,8 +108,8 @@ Times include reading and decoding each file.
 - The copy turned by EXIF got the photo's tags, except for three tags close
   to the threshold with `vit-large`. Fed sideways without the turn, the
   same picture got 3 to 11 different tags.
-- The file that is not a picture got no tags and a logged warning. The rest
-  of the batch kept its tags.
+- The file that is not a picture was left out of the result with a logged
+  warning. The rest of the batch kept its tags.
 - Deleting a loaded model unloaded it and took it off the list. Downloading
   it again brought it back.
 - `pixlstash-cli plugins test --image` and this repository's tests pass, with
