@@ -99,6 +99,8 @@ class WdV3Tagger(TaggerPlugin):
         self._device = "cpu"
         self._session = None
         self._loaded_key: str | None = None
+        # "cuda" or "cpu": where the loaded session runs, for model_version().
+        self._run_on = "cpu"
         self._input_name = ""
         self._target_size = 0
         # Column indices of the general tags in the model output, and their
@@ -138,15 +140,19 @@ class WdV3Tagger(TaggerPlugin):
         ]
 
     def model_version(self) -> str:
-        """Name the loaded model and its pinned revision.
+        """Name the loaded model, its pinned revision, and how it is run.
 
         PixlStash marks stored predictions stale when this changes, so a
-        different model choice rewrites them. The threshold is left out: the
-        stored confidences do not depend on it.
+        different model choice rewrites them. The device and the ONNX Runtime
+        release are in it too, since the GPU and the CPU give slightly
+        different confidences. The threshold is left out: the stored
+        confidences do not depend on it.
         """
         key = self._loaded_key or DEFAULT_MODEL
         repo, revision = MODELS[key]
-        return f"{repo.split('/')[1]}-{revision[:7]}"
+        return (
+            f"{repo.split('/')[1]}-{revision[:7]}-{self._run_on}-ort{ort.__version__}"
+        )
 
     # ------------------------------------------------------------------
     # Lifecycle
@@ -220,6 +226,10 @@ class WdV3Tagger(TaggerPlugin):
             self._tag_indices = indices
             self._tag_names = names
             self._loaded_key = key
+            # ONNX Runtime falls back to the CPU when the CUDA provider cannot
+            # start, so ask the session where it runs, not the device setting.
+            cuda = session.get_providers()[0] == "CUDAExecutionProvider"
+            self._run_on = "cuda" if cuda else "cpu"
             logger.info(
                 "WD v3 tagger loaded %s on %s", MODELS[key][0], session.get_providers()
             )

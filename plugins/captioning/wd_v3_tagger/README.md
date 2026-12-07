@@ -52,6 +52,11 @@ provides the same `cv2` module as the headless package.
 | `model` | select | `eva02-large` | `vit`, `swinv2`, `vit-large` or `eva02-large`. Changing it marks stored confidences stale, so PixlStash rewrites them. |
 | `threshold` | number | `0.85` | Tags scored below this are dropped. Clamped to 0.01 to 1. |
 
+The model version stored with each confidence names the model, the device it
+ran on (`cpu` or `cuda`) and the ONNX Runtime release. The GPU and the CPU
+give slightly different confidences, so moving to the other one, or to a new
+ONNX Runtime release, marks stored confidences stale too.
+
 ## Models
 
 Each model is downloaded from HuggingFace on first use, at a pinned revision,
