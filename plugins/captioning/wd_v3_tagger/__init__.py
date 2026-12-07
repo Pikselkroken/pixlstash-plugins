@@ -160,10 +160,11 @@ class WdV3Tagger(TaggerPlugin):
 
         The settings screen's download button passes no parameters, so the
         fallback to the loaded model is what lets it fetch the right one after
-        a first batch.
+        a first batch. A saved value that is not a string is ignored like an
+        unknown name, since a list or a dict cannot be looked up in MODELS.
         """
         key = (parameters or {}).get("model")
-        if key in MODELS:
+        if isinstance(key, str) and key in MODELS:
             return key
         return self._loaded_key or DEFAULT_MODEL
 
