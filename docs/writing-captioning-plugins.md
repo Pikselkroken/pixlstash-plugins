@@ -302,6 +302,10 @@ This repository's CI does read that file, installing it on its own to check the
 plugin's structure, so a `requirements.txt` that will not install fails the
 build.
 
+**PixlStash 2.3.0 and later do not install PyTorch, transformers, torchvision or
+accelerate.** Its own models run on ONNX Runtime. A plugin that loads a PyTorch
+model brings them itself, like any other dependency.
+
 Import only `pixlstash.tagger_plugins.base`. Anything else in `pixlstash` is GPL
 (see §8), and private helpers (leading underscore) are not part of the plugin
 API and differ between versions.

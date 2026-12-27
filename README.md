@@ -209,16 +209,18 @@ List dependencies in the plugin's README and in a `requirements.txt` beside it.
 PixlStash never reads that file, so it is documentation for whoever installs the
 plugin, but CI does: it installs each plugin's `requirements.txt` on its own to
 run the structure checks, so a file that does not install turns the build red.
-Prefer what PixlStash already ships (`torch`, `transformers`, `numpy`,
-`pillow`, `opencv-python`, `requests`, …), and pin any model revision you
-download, because an unpinned HuggingFace ref is a silent supply-chain change.
+Prefer what PixlStash already ships (`onnxruntime`, `numpy`, `pillow`,
+`opencv-python`, `huggingface_hub`, `requests`, …), and pin any model revision
+you download, because an unpinned HuggingFace ref is a silent supply-chain
+change. PixlStash 2.3.0 and later do not ship `torch`, `transformers`,
+`torchvision` or `accelerate`, so list them if your plugin needs them.
 
 ### Running the tests
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pip install --no-deps pixlstash    # the base classes; a full install pulls torch
+pip install --no-deps pixlstash    # the tests need only the base classes
 pytest
 ```
 

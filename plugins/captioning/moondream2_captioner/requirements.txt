@@ -1,9 +1,8 @@
-# Everything here already ships with PixlStash, so a normal install needs
-# nothing extra. The list is here so the plugin says what it imports, and so
-# it can be installed into a bare environment.
+# PixlStash 2.3.0 and later do not install torch and transformers. Older
+# versions do. The other three packages come with PixlStash.
 #
-# Do not pip-install this file into a working PixlStash environment without
-# looking: it would happily move torch under a running install.
+# Read "Dependencies" in README.md before you install this file next to
+# PixlStash: on Windows it installs a torch that cannot use an NVIDIA GPU.
 torch
 transformers
 huggingface_hub
