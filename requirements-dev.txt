@@ -11,8 +11,10 @@ ruff~=0.16.3
 #   pixlstash.tagger_plugins.base: nothing, pure standard library
 #   pixlstash.image_plugins.base:  Pillow, numpy, cv2, and whatever
 #                                    pixlstash.image_plugins.__init__ drags in
-#                                    (platformdirs, uvicorn, colorlog) because
-#                                    it imports its registry eagerly
+#                                    (platformdirs, uvicorn, colorlog, piexif,
+#                                    sqlmodel, requests, and from 2.3.0 on
+#                                    zstandard and libpixlstash) because it
+#                                    imports its registry eagerly
 # 10.1 is where ImageFont.load_default() started taking a size, which
 # hello_world_stamp needs to honour its `size` parameter.
 Pillow>=10.1
@@ -21,3 +23,8 @@ opencv-python-headless>=4.9
 platformdirs>=4.0
 uvicorn>=0.30
 colorlog>=6.8
+piexif>=1.1.3
+sqlmodel>=0.0.45
+requests>=2.33
+zstandard>=0.23
+libpixlstash>=0.1.0
