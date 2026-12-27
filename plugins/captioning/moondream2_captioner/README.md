@@ -23,7 +23,8 @@ release loads them, v1.9.0 included.
 ## Install
 
 Copy this whole folder into your user captioning plugin directory (take the
-exact path from **Settings → Auto-tagging**) and restart PixlStash Server.
+exact path from **Settings → Auto-tagging**), install the packages under
+[Dependencies](#dependencies), and restart PixlStash Server.
 Then pick **Moondream2** as the description plugin in
 **Settings → Auto-tagging**, and press its download button before the first
 run.
@@ -42,11 +43,45 @@ Two things to know before you do:
 
 ## Dependencies
 
-None beyond what PixlStash already installs. `requirements.txt` lists what the
-plugin imports (`torch`, `transformers`, `huggingface_hub`, `safetensors`,
-`Pillow`) so it can be installed into a bare environment; **do not pip-install
-it into a working PixlStash environment**, since it would happily move `torch`
-underneath one.
+This plugin needs `torch` and `transformers`. **PixlStash 2.3.0 and later do
+not install them, so you must install them yourself.** Without them,
+**Settings → Auto-tagging** shows the load error `No module named 'torch'`.
+Older versions of PixlStash already include both.
+
+Run the commands for your computer in the Python environment that PixlStash runs
+in. Then restart PixlStash Server.
+
+```bash
+# Linux with an NVIDIA GPU, or macOS
+pip install torch transformers
+
+# Windows with an NVIDIA GPU
+pip install torch --index-url https://download.pytorch.org/whl/cu132
+pip install transformers
+
+# Linux or Windows without a GPU
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install transformers
+```
+
+The [PyTorch website](https://pytorch.org/get-started/locally/) has the commands
+for other computers, for example Linux with an AMD GPU.
+
+- **Windows with an NVIDIA GPU:** keep the `--index-url` part. Without it, pip
+  installs a PyTorch that cannot use the GPU, and the model does not load.
+- **NVIDIA packages:** pip can replace some `nvidia-` packages with the older
+  versions that PyTorch asks for. ONNX Runtime, which PixlStash uses, accepts
+  those versions too. Use a PyTorch for CUDA 13, like the commands above,
+  because ONNX Runtime needs CUDA 13.
+- **`pixlstash-cli plugins install --with-deps`:** it refuses to replace a
+  package you already have. On Windows it installs the PyTorch that cannot use
+  the GPU. Use the commands above in both cases.
+- **Desktop app and Docker:** the commands are for PixlStash installed with pip.
+  The desktop app and the Docker images have their own Python. An update
+  replaces it, and packages you added there are lost.
+
+`requirements.txt` lists everything the plugin imports. The other packages in it
+(`huggingface_hub`, `safetensors` and `Pillow`) come with PixlStash.
 
 Moondream's own `requirements.txt` also lists `pyvips`, which it uses for
 faster crop resizing when it can import it and falls back to Pillow when it
@@ -84,6 +119,8 @@ failure is logged and captioning continues uncompiled.
   pictures, each timed twice in the same order: 7.03 s uncompiled against
   5.37 s compiled, or 95 against 124 tokens per second, at the same 4.5 GB
   peak.
+- Linux on the CPU, with `torch` 2.16.0 and `transformers` 5.27.1. One short
+  caption took about 100 s.
 
 `pixlstash-cli plugins test` passes, both bare and with `--image`: the plugin
 registers as `moondream2`, all four parameters render, and it captions a real

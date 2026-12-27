@@ -219,8 +219,8 @@ class Moondream2Captioner(TaggerPlugin):
 
         Built and then filled from the checkpoint by hand, rather than through
         ``AutoModelForCausalLM.from_pretrained``, because that path is broken
-        for this model on the transformers PixlStash ships. Two reasons, and
-        the second one is the dangerous one:
+        for this model on transformers 5. Two reasons, and the second one is
+        the dangerous one:
 
         1. transformers 5 reads ``model.all_tied_weights_keys``, which is set
            in ``PreTrainedModel.post_init()``. Moondream's ``HfMoondream``
