@@ -21,7 +21,6 @@ import numpy as np
 import onnxruntime as ort
 from huggingface_hub import hf_hub_download, scan_cache_dir, try_to_load_from_cache
 from PIL import Image, ImageOps
-
 from pixlstash.tagger_plugins.base import TaggerPlugin, TagResult
 
 logger = logging.getLogger(__name__)
