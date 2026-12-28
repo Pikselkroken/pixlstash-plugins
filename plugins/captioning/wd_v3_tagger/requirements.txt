@@ -1,0 +1,13 @@
+# Everything here already ships with PixlStash, so a normal install needs
+# nothing extra. The list is here so the plugin says what it imports, and so
+# it can be installed into a bare environment.
+#
+# Do not pip-install this file into a working PixlStash environment without
+# looking: it could move onnxruntime or numpy under a running install.
+onnxruntime
+numpy
+Pillow
+huggingface_hub
+# PixlStash ships opencv-python, which provides the same cv2 module. The
+# headless name is the one this repository's CI installs.
+opencv-python-headless
