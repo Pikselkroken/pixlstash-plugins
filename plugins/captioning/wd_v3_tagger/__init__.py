@@ -63,7 +63,7 @@ class WdV3Tagger(TaggerPlugin):
     display_name = "WD v3 Tagger"
     description = "Tags with one of SmilingWolf's larger WD v3 tagger models."
     # The header, read without importing the plugin: keep the values literal.
-    author = "DiddyMoe <https://github.com/DiddyMoe>"
+    author = "IsoChronus <https://github.com/IsoChronus>"
     license = "MIT"
     models = [
         {
