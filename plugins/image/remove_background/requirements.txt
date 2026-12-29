@@ -1,0 +1,11 @@
+# Everything here already ships with PixlStash, so a normal install needs
+# nothing extra. The list is here so the plugin says what it imports, and so
+# it can be installed into a bare environment.
+#
+# Do not pip-install this file into a working PixlStash environment without
+# looking. PixlStash may have onnxruntime-gpu, and installing onnxruntime over
+# it leaves an install that can no longer use the graphics card.
+onnxruntime>=1.24
+huggingface_hub
+numpy
+Pillow
